@@ -3,6 +3,7 @@ package com.TaskTrecker.controllers;
 import com.TaskTrecker.entities.Task;
 import com.TaskTrecker.models.TaskDTO;
 import com.TaskTrecker.services.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class TaskController {
     }
 
     @PostMapping("/tasks")
-    Task newTask(@RequestBody TaskDTO newTask){
+    Task newTask(@Valid @RequestBody TaskDTO newTask){
         return taskService.createTask(newTask);
     }
 
