@@ -2,6 +2,7 @@ package com.TaskTrecker.services;
 
 import com.TaskTrecker.entities.Task;
 import com.TaskTrecker.entities.enums.TaskStatus;
+import com.TaskTrecker.exceptions.TaskNotFoundException;
 import com.TaskTrecker.models.TaskDTO;
 import com.TaskTrecker.repositories.TaskRepository;
 import org.springframework.stereotype.Service;
@@ -43,7 +44,7 @@ public class TaskService {
     public Task toggleTaskStatus(Long id) {
 
         Task task = taskRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Задача не найдена: " + id));
+                .orElseThrow(() -> new TaskNotFoundException(id));
 
         if (task.getStatus() == TaskStatus.TODO) {
             task.setStatus(TaskStatus.IN_PROGRESS);
